@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Sri Vigneswara Sri Ram Fertilizers - Billing</title>
+    <meta name="theme-color" content="#1B4332">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SVSR Fertilizers">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0B1A0B',
+                            900: '#132A13',
+                            800: '#1B4332',
+                            700: '#2D6A4F',
+                            600: '#40916C',
+                            100: '#D8F3DC',
+                            50: '#F1F8F4'
+                        },
+                        wheat: {
+                            50: '#FDFBF7',
+                            100: '#F7F3E8',
+                            200: '#EDE5D0',
+                            300: '#DFD2B3',
+                        },
+                        harvest: {
+                            500: '#D4A373',
+                            600: '#BC8A5F',
+                            gold: '#E9C46A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3E8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D6A4F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B4332;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .desktop-print-table {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: 2px solid #1B4332 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 16px !important;
+            }
+            input, select {
+                border: none !important;
+                background: transparent !important;
+                padding: 2px !important;
+                box-shadow: none !important;
+                -webkit-appearance: none;
+                appearance: none;
+            }
+            table {
+                font-size: 11px !important;
+            }
+            th, td {
+                padding: 4px 6px !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-wheat-100 text-forest-900 min-h-screen font-sans antialiased selection:bg-forest-700 selection:text-white">
+
+    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <header class="bg-forest-800 text-wheat-50 shadow-lg border-b-4 border-harvest-gold no-print sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="bg-forest-700 p-2 sm:p-2.5 rounded-xl border border-forest-600 shadow-inner shrink-0">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-harvest-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V9m0 0c0-3.314-2.686-6-6-6H4v2c0 3.314 2.686 6 6 6h2zm0 0c0-3.314 2.686-6 6-6h2v2c0 3.314-2.686 6-6 6h-2zm-7 10h14" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-serif text-base sm:text-xl md:text-2xl tracking-wide text-white truncate">Sri Vigneswara Sri Ram Fertilizers</h1>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <p class="text-[11px] sm:text-xs text-forest-100 opacity-90 truncate">Fertilizer Shop Billing</p>
+                        <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-forest-900/70 text-harvest-gold border border-forest-600 shrink-0">
+                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="sync-status-text">Connecting...</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <button type="button" onclick="toggleHistoryModal()" class="flex items-center gap-1.5 bg-forest-700 hover:bg-forest-600 active:scale-95 text-white px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition shadow-sm border border-forest-600">
+                    <svg class="w-4 h-4 text-harvest-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="hidden sm:inline">Saved Bills</span>
+                    <span class="bg-forest-900/60 px-1.5 py-0.5 rounded-md font-mono text-xs" id="history-count">0</span>
+                </button>
+                <button type="button" onclick="resetForm()" class="flex items-center gap-1 bg-wheat-100 hover:bg-white active:scale-95 text-forest-900 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm">
+                    <svg class="w-4 h-4 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>New Bill</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-28 md:pb-8">
+        
+        <div class="bg-wheat-50 rounded-2xl shadow-xl border border-wheat-300 overflow-hidden print-container">
+            
+            <div class="h-2.5 bg-gradient-to-r from-forest-800 via-forest-600 to-harvest-gold"></div>
+
+            <div class="p-4 sm:p-8 border-b border-wheat-300 bg-gradient-to-b from-forest-50/70 to-wheat-50">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forest-100 text-forest-800 mb-2 no-print">
+                            <span>✎ Click or tap shop details below to customize</span>
+                        </div>
+                        <input type="text" id="shop-name" value="Sri Vigneswara Sri Ram Fertilizers" 
+                            class="w-full font-serif text-xl sm:text-3xl font-bold text-forest-900 bg-transparent border-b border-transparent hover:border-wheat-300 focus:border-forest-700 focus:outline-none transition uppercase tracking-wide"
+                            placeholder="Enter Your Shop Name">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-1.5 text-sm text-forest-700">
+                            <input type="text" id="shop-tagline" value="Authorized Dealer: Fertilizers & Crop Protection" 
+                                class="w-full sm:w-96 text-base sm:text-sm bg-transparent border-b border-transparent hover:border-wheat-300 focus:border-forest-700 focus:outline-none text-forest-700 font-medium">
+                            <span class="hidden sm:inline text-wheat-300">|</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-semibold text-xs uppercase tracking-wider text-forest-800">Lic/GST:</span>
+                                <input type="text" id="shop-license" value="FRT-2026-88412" 
+                                    class="w-40 bg-transparent border-b border-transparent hover:border-wheat-300 focus:border-forest-700 focus:outline-none font-mono text-base sm:text-xs text-forest-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row md:flex-col items-center md:items-end justify-between bg-white/90 p-3.5 rounded-xl border border-wheat-300 shadow-sm">
+                        <span class="text-xs font-bold uppercase tracking-widest text-forest-700">FERTILIZER SHOP BILL</span>
+                        <div class="flex items-center gap-2 md:mt-1">
+                            <span class="text-xs font-medium text-gray-500">Bill No:</span>
+                            <input type="text" id="bill-number" class="w-24 font-mono text-base sm:text-sm font-bold text-forest-900 bg-wheat-100 px-2 py-0.5 rounded border border-wheat-300 text-right focus:outline-none focus:border-forest-700">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-5 pt-5 border-t border-wheat-200">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1">
+                            Customer Name <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="customer-name" autocomplete="name" placeholder="e.g. Ramesh Kumar" 
+                            class="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-wheat-300 rounded-xl text-base sm:text-sm font-medium text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition">
+                    </div>
+
+                    <div>
+                        <label for="village-name" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1">
+                            Village Name <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="village-name" placeholder="e.g. Rampur" 
+                            class="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-wheat-300 rounded-xl text-base sm:text-sm font-medium text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition">
+                    </div>
+
+                    <div>
+                        <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1">
+                            Mobile No. (WhatsApp/SMS) <span class="text-red-600">*</span>
+                        </label>
+                        <div class="flex items-center bg-white border border-wheat-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-forest-600">
+                            <span class="px-3 py-3 sm:py-2.5 bg-wheat-100 text-forest-800 font-mono text-base sm:text-sm font-semibold border-r border-wheat-300 select-none">+91</span>
+                            <input type="tel" id="customer-phone" inputmode="tel" autocomplete="tel" maxlength="10" placeholder="9876543210" 
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                class="w-full px-3 py-3 sm:py-2.5 text-base sm:text-sm font-mono font-medium text-forest-900 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="bill-date" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1">
+                            Date
+                        </label>
+                        <input type="date" id="bill-date" 
+                            class="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-wheat-300 rounded-xl text-base sm:text-sm font-medium text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition">
+                    </div>
+                </div>
+            </div>
+
+            <datalist id="fertilizer-presets">
+                <option value="A Star">Anu Product</option>
+                <option value="Urea (45kg Bag)">Neem Coated Urea</option>
+                <option value="DAP (50kg Bag)">Di-Ammonium Phosphate</option>
+                <option value="MOP (50kg Bag)">Muriate of Potash</option>
+                <option value="NPK 10:26:26 (50kg)">Complex Fertilizer</option>
+                <option value="NPK 20:20:0:13 (50kg)">Ammonium Phosphate Sulphate</option>
+                <option value="SSP Powder (50kg)">Single Super Phosphate</option>
+                <option value="Zinc Sulphate (10kg)">Micronutrient</option>
+                <option value="Organic Vermicompost (40kg)">Organic Manure</option>
+                <option value="Nano Urea Liquid (500ml)">IFFCO Nano Urea</option>
+            </datalist>
+
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center justify-between mb-3 no-print">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-forest-800 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest-600"></span>
+                        Fertilizer Itemized Ledger
+                    </h2>
+                    <span class="text-xs text-forest-700 hidden sm:inline">Tip: Start typing in "Name of Fertilizer" for quick suggestions</span>
+                </div>
+
+                <!-- Mobile Stacked Card View (< 768px) -->
+                <div id="mobile-bill-cards" class="md:hidden space-y-3.5 no-print"></div>
+
+                <!-- Desktop & Print Table View (>= 768px) -->
+                <div class="hidden md:block desktop-print-table overflow-x-auto rounded-xl border border-wheat-300 shadow-sm bg-white">
+                    <table class="w-full text-left border-collapse min-w-[920px]" id="billing-table">
+                        <thead>
+                            <tr class="bg-forest-800 text-wheat-50 text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-3 text-center w-12 border-r border-forest-700">No.</th>
+                                <th class="py-3.5 px-3 min-w-[200px] border-r border-forest-700">Name of Fertilizer</th>
+                                <th class="py-3.5 px-2.5 text-center w-24 border-r border-forest-700">No. Items</th>
+                                <th class="py-3.5 px-2.5 text-right w-28 border-r border-forest-700">Price (₹)</th>
+                                <th class="py-3.5 px-2.5 text-center w-24 border-r border-forest-700">Qty / Wt</th>
+                                <th class="py-3.5 px-2.5 text-center w-28 border-r border-forest-700">Batch No.</th>
+                                <th class="py-3.5 px-2.5 text-center w-28 border-r border-forest-700">Mfg Date</th>
+                                <th class="py-3.5 px-2.5 text-center w-28 border-r border-forest-700">Exp Date</th>
+                                <th class="py-3.5 px-3 text-right w-32 border-r border-forest-700">Total (₹)</th>
+                                <th class="py-3.5 px-2 text-center w-12 no-print">Act</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bill-rows" class="divide-y divide-wheat-200 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 no-print">
+                        <button type="button" onclick="addRow()" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 bg-forest-100 hover:bg-forest-200 active:scale-95 text-forest-900 font-semibold text-sm rounded-xl border border-forest-300 transition">
+                            <svg class="w-4 h-4 text-forest-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>Add Row</span>
+                        </button>
+                        <button type="button" onclick="fillSampleData()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 sm:py-2 bg-wheat-200 hover:bg-wheat-300 active:scale-95 text-forest-900 font-medium text-sm rounded-xl transition">
+                            <span>✨ Fill Demo Bill</span>
+                        </button>
+                    </div>
+
+                    <div class="w-full md:w-auto flex flex-col items-end bg-forest-50 px-5 sm:px-6 py-4 rounded-2xl border-2 border-forest-700 shadow-sm ml-auto">
+                        <div class="flex items-center justify-between md:justify-end w-full gap-6">
+                            <span class="text-sm font-bold uppercase tracking-wider text-forest-800">Grand Total:</span>
+                            <span class="font-mono text-2xl sm:text-3xl font-bold text-forest-900">₹ <span id="grand-total">0.00</span></span>
+                        </div>
+                        <p class="text-xs text-forest-700 mt-1 italic">Inclusive of applicable agricultural taxes</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-dashed border-wheat-300 flex flex-col sm:flex-row items-center justify-between text-xs text-forest-700 gap-2 text-center sm:text-left">
+                    <p>Goods once sold will not be taken back without original bill & intact seal.</p>
+                    <p class="font-serif text-base font-bold text-forest-900">Thank You! Visit Again 🌾</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-6 bg-white rounded-2xl shadow-lg border border-wheat-300 p-4 sm:p-6 no-print">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-5 border-b border-wheat-200">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-forest-900 flex flex-wrap items-center gap-2">
+                        <span>📲 Send Bill to Customer (Mobile & Laptop)</span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-green-100 text-green-800">Zero API Cost</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                        Opens WhatsApp App on mobile or WhatsApp Web on laptop, with instant SMS fallback.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+                    <button type="button" onclick="openSmartDispatchModal()" class="inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-white font-semibold px-5 py-3.5 sm:py-3 rounded-xl shadow-md transition transform active:scale-95">
+                        <svg class="w-5 h-5 text-harvest-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        <span>Smart Send (WhatsApp / SMS)</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
+                        <button type="button" onclick="sendViaWhatsApp()" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-4 sm:px-5 py-3.5 sm:py-3 rounded-xl shadow-md transition transform active:scale-95">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </button>
+
+                        <button type="button" onclick="sendViaSMS()" class="inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 sm:px-5 py-3.5 sm:py-3 rounded-xl shadow-md transition transform active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                            </svg>
+                            <span>SMS</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
+                    <button type="button" onclick="saveBillToHistory()" class="inline-flex items-center justify-center gap-1.5 bg-wheat-100 hover:bg-wheat-200 active:scale-95 text-forest-900 font-semibold px-3 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-wheat-300 text-xs sm:text-sm transition">
+                        <svg class="w-4 h-4 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                        </svg>
+                        <span>Save Record</span>
+                    </button>
+
+                    <button type="button" onclick="copyBillText()" class="inline-flex items-center justify-center gap-1.5 bg-wheat-100 hover:bg-wheat-200 active:scale-95 text-forest-900 font-semibold px-3 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-wheat-300 text-xs sm:text-sm transition">
+                        <svg class="w-4 h-4 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span>Copy Text</span>
+                    </button>
+
+                    <button type="button" onclick="printReceipt()" class="inline-flex items-center justify-center gap-1.5 bg-wheat-100 hover:bg-wheat-200 active:scale-95 text-forest-900 font-semibold px-3 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-wheat-300 text-xs sm:text-sm transition">
+                        <svg class="w-4 h-4 text-forest-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>Print / PDF</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="togglePreviewModal()" class="text-center sm:text-right py-2 text-sm font-semibold text-forest-700 hover:text-forest-900 underline underline-offset-4">
+                    Preview Formatted Message &rarr;
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Sticky Bottom Checkout Bar (< 768px) -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-forest-900/95 backdrop-blur-md text-wheat-50 border-t-2 border-harvest-gold px-3 py-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.25)] no-print" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
+        <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-harvest-gold leading-tight">Grand Total</span>
+                <span class="font-mono text-lg font-bold text-white truncate block">₹<span id="mobile-sticky-total">0.00</span></span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="sendViaWhatsApp()" aria-label="Send via WhatsApp" class="inline-flex items-center justify-center gap-1 bg-[#25D366] active:scale-95 text-white font-bold text-xs px-3 py-2.5 rounded-xl shadow">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>WA</span>
+                </button>
+                <button type="button" onclick="sendViaSMS()" aria-label="Send via SMS" class="inline-flex items-center justify-center gap-1 bg-sky-600 active:scale-95 text-white font-bold text-xs px-3 py-2.5 rounded-xl shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                    <span>SMS</span>
+                </button>
+                <button type="button" onclick="openSmartDispatchModal()" aria-label="Smart Send" class="inline-flex items-center justify-center gap-1 bg-harvest-gold active:scale-95 text-forest-950 font-extrabold text-xs px-3 py-2.5 rounded-xl shadow">
+                    <span>Smart</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="smart-dispatch-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4 no-print">
+        <div class="bg-wheat-50 rounded-2xl max-w-lg w-full border border-wheat-300 shadow-2xl overflow-hidden">
+            <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-lg">Smart Bill Dispatch</h3>
+                <button type="button" onclick="closeSmartDispatchModal()" class="text-wheat-200 hover:text-white text-2xl font-bold leading-none">&times;</button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="bg-forest-100/80 border border-forest-300 rounded-xl p-4 text-sm text-forest-900">
+                    <p class="font-semibold mb-1">Dual-Device & Dual-Mode Delivery:</p>
+                    <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-forest-800">
+                        <li>Click <strong>1. Send via WhatsApp</strong> (opens WhatsApp App on mobile or WhatsApp Web on laptop).</li>
+                        <li>If the customer does not use WhatsApp, click <strong>2. Fallback to SMS</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-xl border border-wheat-300 font-mono text-xs text-gray-700 max-h-48 overflow-y-auto whitespace-pre-wrap" id="smart-message-preview"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="sendViaWhatsApp()" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 sm:py-3 px-4 rounded-xl shadow transition">
+                        <span>1. Send via WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="sendViaSMS()" class="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-bold py-3.5 sm:py-3 px-4 rounded-xl shadow transition">
+                        <span>2. Fallback to SMS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-wheat-50 rounded-2xl max-w-3xl w-full border border-wheat-300 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="bg-forest-800 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg">Saved Customer Bills (Mobile & Laptop Sync)</h3>
+                    <p id="history-sync-subtitle" class="text-xs text-forest-100">Syncing across devices with offline fallback</p>
+                </div>
+                <button type="button" onclick="toggleHistoryModal()" class="text-wheat-200 hover:text-white text-2xl font-bold leading-none p-1">&times;</button>
+            </div>
+            <div class="px-5 sm:px-6 pt-4 pb-2 bg-wheat-100 border-b border-wheat-200">
+                <input type="search" id="history-search" oninput="renderHistoryList()" placeholder="Search by customer name, village, mobile, or bill no..." 
+                    class="w-full px-3.5 py-2.5 bg-white border border-wheat-300 rounded-xl text-base sm:text-sm text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-600">
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1" id="history-list"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const INITIAL_ROWS = 7;
+        const STORAGE_KEY = 'svsr_agri_ledger_bills_v1';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+        let billsCache = [];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'svsr-fertilizers-app';
+
+        function setSyncBadge(state, label) {
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-status-text');
+            const subtitle = document.getElementById('history-sync-subtitle');
+            if (!dot || !text) return;
+
+            text.textContent = label;
+            dot.classList.remove('bg-amber-400', 'bg-emerald-400', 'bg-sky-400', 'animate-pulse');
+
+            if (state === 'cloud') {
+                dot.classList.add('bg-emerald-400');
+                if (subtitle) subtitle.textContent = 'Live Cloud Sync active — accessible on both mobile & laptop';
+            } else if (state === 'local') {
+                dot.classList.add('bg-sky-400');
+                if (subtitle) subtitle.textContent = 'Offline / Local Device Storage active';
+            } else {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
+            }
+        }
+
+        function readLocalBills() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function writeLocalBills(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function mergeAndSortBills(cloudBills, localBills) {
+            const map = new Map();
+            localBills.forEach(b => {
+                if (b && b.billNo) map.set(b.billNo, b);
+            });
+            cloudBills.forEach(b => {
+                if (b && b.billNo) map.set(b.billNo, b);
+            });
+            const merged = Array.from(map.values());
+            merged.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            return merged;
+        }
+
+        async function initCloudSync() {
+            billsCache = readLocalBills();
+            updateHistoryCount();
+
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                setSyncBadge('local', 'Local Mode');
+                return;
+            }
+
+            try {
+                const firebaseConfig = typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) {
+                    setSyncBadge('local', 'Local Mode');
+                    return;
+                }
+
+                const billsCol = collection(db, 'artifacts', appId, 'public', 'data', 'fertilizer_bills');
+
+                onSnapshot(billsCol, (snapshot) => {
+                    const cloudList = [];
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (data && typeof data.itemsJson === 'string') {
+                            try {
+                                data.items = JSON.parse(data.itemsJson);
+                            } catch (e) {
+                                data.items = [];
+                            }
+                        }
+                        cloudList.push(data);
+                    });
+
+                    const localList = readLocalBills();
+                    billsCache = mergeAndSortBills(cloudList, localList);
+                    writeLocalBills(billsCache);
+                    updateHistoryCount();
+
+                    if (!document.getElementById('history-modal').classList.contains('hidden')) {
+                        renderHistoryList();
+                    }
+
+                    isCloudReady = true;
+                    setSyncBadge('cloud', 'Cloud Synced');
+                }, () => {
+                    isCloudReady = false;
+                    setSyncBadge('local', 'Offline Mode');
+                });
+            } catch (err) {
+                isCloudReady = false;
+                setSyncBadge('local', 'Local Mode');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeForm();
+            initCloudSync();
+        });
+
+        function initializeForm() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bill-date').value = today;
+
+            const randomBillNo = 'AG-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('bill-number').value = randomBillNo;
+
+            const tbody = document.getElementById('bill-rows');
+            const mobileContainer = document.getElementById('mobile-bill-cards');
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+            for (let i = 0; i < INITIAL_ROWS; i++) {
+                addRow();
+            }
+            calculateGrandTotal();
+        }
+
+        function escapeAttr(val) {
+            if (val === undefined || val === null) return '';
+            return String(val).replace(/"/g, '&quot;');
+        }
+
+        window.addRow = function(data = {}) {
+            const tbody = document.getElementById('bill-rows');
+            const mobileContainer = document.getElementById('mobile-bill-cards');
+            const rowIndex = tbody.children.length + 1;
+            const initialTotal = data.total ? Number(data.total).toFixed(2) : '0.00';
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-forest-50/60 transition group';
+            tr.innerHTML = `
+                <td class="py-2 px-2 text-center font-mono font-semibold text-forest-800 border-r border-wheat-200 row-num">${rowIndex}</td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="text" list="fertilizer-presets" value="${escapeAttr(data.name)}" placeholder="Fertilizer name..." oninput="syncRowField(this, 'name')"
+                        class="item-name w-full px-2 py-1.5 bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none text-forest-900 font-medium">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="number" inputmode="numeric" min="0" step="1" value="${escapeAttr(data.items)}" placeholder="0" oninput="syncRowField(this, 'items')"
+                        class="item-count w-full px-2 py-1.5 text-center font-mono bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="number" inputmode="decimal" min="0" step="0.01" value="${escapeAttr(data.price)}" placeholder="0.00" oninput="syncRowField(this, 'price')"
+                        class="item-price w-full px-2 py-1.5 text-right font-mono bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="text" value="${escapeAttr(data.qty)}" placeholder="e.g. 50kg" oninput="syncRowField(this, 'qty')"
+                        class="item-qty w-full px-2 py-1.5 text-center bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none text-xs">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="text" value="${escapeAttr(data.batch)}" placeholder="Batch #" oninput="syncRowField(this, 'batch')"
+                        class="item-batch w-full px-2 py-1.5 text-center font-mono text-xs bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none uppercase">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="month" value="${escapeAttr(data.mfg)}" oninput="syncRowField(this, 'mfg')"
+                        class="item-mfg w-full px-1 py-1.5 text-center font-mono text-xs bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none">
+                </td>
+                <td class="py-1.5 px-2 border-r border-wheat-200">
+                    <input type="month" value="${escapeAttr(data.exp)}" oninput="syncRowField(this, 'exp')"
+                        class="item-exp w-full px-1 py-1.5 text-center font-mono text-xs bg-transparent focus:bg-white rounded-lg border border-transparent focus:border-forest-600 focus:outline-none">
+                </td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-forest-900 border-r border-wheat-200 bg-wheat-50/50">
+                    <span class="row-total">${initialTotal}</span>
+                </td>
+                <td class="py-1.5 px-2 text-center no-print">
+                    <button type="button" onclick="deleteRowByElement(this)" title="Remove row" class="text-gray-400 hover:text-red-600 p-1.5 rounded-lg transition">
+                        <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+
+            const card = document.createElement('div');
+            card.className = 'mobile-item-card bg-white rounded-2xl border border-wheat-300 shadow-sm p-3.5 space-y-3';
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="mobile-row-num inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-forest-800 text-harvest-gold font-mono text-xs font-bold shrink-0">
+                        #${rowIndex}
+                    </span>
+                    <input type="text" list="fertilizer-presets" value="${escapeAttr(data.name)}" placeholder="Name of Fertilizer..." oninput="syncMobileField(this, 'name')"
+                        class="m-item-name flex-1 min-w-0 px-3 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-semibold text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    <button type="button" onclick="deleteMobileCard(this)" aria-label="Remove item" class="p-2.5 text-gray-400 hover:text-red-600 active:bg-red-50 rounded-xl transition shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">No. Items</label>
+                        <input type="number" inputmode="numeric" min="0" step="1" value="${escapeAttr(data.items)}" placeholder="0" oninput="syncMobileField(this, 'items')"
+                            class="m-item-count w-full px-2.5 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-mono font-semibold text-center text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">Price (₹)</label>
+                        <input type="number" inputmode="decimal" min="0" step="0.01" value="${escapeAttr(data.price)}" placeholder="0.00" oninput="syncMobileField(this, 'price')"
+                            class="m-item-price w-full px-2.5 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-mono font-semibold text-right text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">Qty / Wt</label>
+                        <input type="text" value="${escapeAttr(data.qty)}" placeholder="50kg" oninput="syncMobileField(this, 'qty')"
+                            class="m-item-qty w-full px-2.5 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base text-center text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">Batch No.</label>
+                        <input type="text" value="${escapeAttr(data.batch)}" placeholder="Batch #" oninput="syncMobileField(this, 'batch')"
+                            class="m-item-batch w-full px-2 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-mono uppercase text-center text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">Mfg Date</label>
+                        <input type="month" value="${escapeAttr(data.mfg)}" oninput="syncMobileField(this, 'mfg')"
+                            class="m-item-mfg w-full px-1.5 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-mono text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">Exp Date</label>
+                        <input type="month" value="${escapeAttr(data.exp)}" oninput="syncMobileField(this, 'exp')"
+                            class="m-item-exp w-full px-1.5 py-2.5 bg-wheat-50 border border-wheat-300 rounded-xl text-base font-mono text-forest-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-wheat-200 bg-forest-50/80 -mx-3.5 -mb-3.5 px-3.5 py-2.5 rounded-b-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Item Total</span>
+                    <span class="font-mono text-base font-bold text-forest-900">₹ <span class="m-row-total">${initialTotal}</span></span>
+                </div>
+            `;
+            mobileContainer.appendChild(card);
+        };
+
+        window.syncRowField = function(inputEl, field) {
+            const tr = inputEl.closest('tr');
+            const index = Array.from(tr.parentNode.children).indexOf(tr);
+            const card = document.getElementById('mobile-bill-cards').children[index];
+            if (card) {
+                const map = {
+                    name: '.m-item-name',
+                    items: '.m-item-count',
+                    price: '.m-item-price',
+                    qty: '.m-item-qty',
+                    batch: '.m-item-batch',
+                    mfg: '.m-item-mfg',
+                    exp: '.m-item-exp'
+                };
+                const target = card.querySelector(map[field]);
+                if (target) target.value = inputEl.value;
+            }
+            recalculateRowByIndex(index);
+        };
+
+        window.syncMobileField = function(inputEl, field) {
+            const card = inputEl.closest('.mobile-item-card');
+            const index = Array.from(card.parentNode.children).indexOf(card);
+            const tr = document.getElementById('bill-rows').children[index];
+            if (tr) {
+                const map = {
+                    name: '.item-name',
+                    items: '.item-count',
+                    price: '.item-price',
+                    qty: '.item-qty',
+                    batch: '.item-batch',
+                    mfg: '.item-mfg',
+                    exp: '.item-exp'
+                };
+                const target = tr.querySelector(map[field]);
+                if (target) target.value = inputEl.value;
+            }
+            recalculateRowByIndex(index);
+        };
+
+        function recalculateRowByIndex(index) {
+            const tr = document.getElementById('bill-rows').children[index];
+            const card = document.getElementById('mobile-bill-cards').children[index];
+            if (!tr) return;
+
+            const count = parseFloat(tr.querySelector('.item-count').value) || 0;
+            const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+            const total = (count * price).toFixed(2);
+
+            tr.querySelector('.row-total').textContent = total;
+            if (card) {
+                card.querySelector('.m-row-total').textContent = total;
+            }
+            calculateGrandTotal();
+        }
+
+        window.deleteRowByElement = function(btn) {
+            const tr = btn.closest('tr');
+            const index = Array.from(tr.parentNode.children).indexOf(tr);
+            removeRowAtIndex(index);
+        };
+
+        window.deleteMobileCard = function(btn) {
+            const card = btn.closest('.mobile-item-card');
+            const index = Array.from(card.parentNode.children).indexOf(card);
+            removeRowAtIndex(index);
+        };
+
+        function removeRowAtIndex(index) {
+            const tbody = document.getElementById('bill-rows');
+            const mobileContainer = document.getElementById('mobile-bill-cards');
+            if (tbody.children.length <= 1) {
+                showToast('At least one row is required.', 'warning');
+                return;
+            }
+            if (tbody.children[index]) tbody.children[index].remove();
+            if (mobileContainer.children[index]) mobileContainer.children[index].remove();
+            renumberRows();
+            calculateGrandTotal();
+        }
+
+        function renumberRows() {
+            const rows = document.querySelectorAll('#bill-rows tr');
+            rows.forEach((row, idx) => {
+                row.querySelector('.row-num').textContent = idx + 1;
+            });
+            const cards = document.querySelectorAll('#mobile-bill-cards .mobile-item-card');
+            cards.forEach((card, idx) => {
+                card.querySelector('.mobile-row-num').textContent = `#${idx + 1}`;
+            });
+        }
+
+        function calculateGrandTotal() {
+            let grandTotal = 0;
+            document.querySelectorAll('.row-total').forEach(span => {
+                grandTotal += parseFloat(span.textContent) || 0;
+            });
+            const formatted = grandTotal.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            document.getElementById('grand-total').textContent = formatted;
+            const stickyTotalEl = document.getElementById('mobile-sticky-total');
+            if (stickyTotalEl) {
+                stickyTotalEl.textContent = formatted;
+            }
+            return grandTotal;
+        }
+
+        function collectBillData() {
+            const shopName = document.getElementById('shop-name').value.trim() || 'Sri Vigneswara Sri Ram Fertilizers';
+            const shopTagline = document.getElementById('shop-tagline').value.trim();
+            const shopLicense = document.getElementById('shop-license').value.trim();
+            const billNo = document.getElementById('bill-number').value.trim() || ('AG-' + Date.now());
+            const customerName = document.getElementById('customer-name').value.trim();
+            const villageName = document.getElementById('village-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const date = document.getElementById('bill-date').value;
+
+            const items = [];
+            document.querySelectorAll('#bill-rows tr').forEach((row, idx) => {
+                const name = row.querySelector('.item-name').value.trim();
+                const count = row.querySelector('.item-count').value.trim();
+                const price = row.querySelector('.item-price').value.trim();
+                const qty = row.querySelector('.item-qty').value.trim();
+                const batch = row.querySelector('.item-batch').value.trim();
+                const mfg = row.querySelector('.item-mfg').value.trim();
+                const exp = row.querySelector('.item-exp').value.trim();
+                const total = parseFloat(row.querySelector('.row-total').textContent) || 0;
+
+                if (name || total > 0) {
+                    items.push({
+                        no: idx + 1,
+                        name: name || 'Fertilizer Item',
+                        items: count || '1',
+                        price: price || '0',
+                        qty: qty || '-',
+                        batch: batch || '-',
+                        mfg: mfg || '-',
+                        exp: exp || '-',
+                        total: total.toFixed(2)
+                    });
+                }
+            });
+
+            const grandTotal = calculateGrandTotal().toFixed(2);
+            return { shopName, shopTagline, shopLicense, billNo, customerName, villageName, phone, date, items, grandTotal };
+        }
+
+        function generateFormattedReceiptText() {
+            const data = collectBillData();
+            let lines = [];
+            lines.push(`*${data.shopName}*`);
+            lines.push(`*FERTILIZER SHOP BILL* (${data.billNo})`);
+            lines.push(`------------------------------`);
+            lines.push(`Customer: ${data.customerName || 'Valued Farmer'}`);
+            lines.push(`Village: ${data.villageName || '-'}`);
+            lines.push(`Date: ${data.date}`);
+            lines.push(`------------------------------`);
+
+            if (data.items.length === 0) {
+                lines.push(`No items entered.`);
+            } else {
+                data.items.forEach((item, i) => {
+                    lines.push(`${i + 1}. *${item.name}*`);
+                    lines.push(`   Qty: ${item.items} x ₹${item.price} (${item.qty}) = *₹${item.total}*`);
+                    if (item.batch !== '-' || item.exp !== '-') {
+                        lines.push(`   Batch: ${item.batch} | Mfg: ${item.mfg} | Exp: ${item.exp}`);
+                    }
+                });
+            }
+
+            lines.push(`------------------------------`);
+            lines.push(`*GRAND TOTAL: ₹${Number(data.grandTotal).toLocaleString('en-IN', { minimumFractionDigits: 2 })}*`);
+            lines.push(`------------------------------`);
+            lines.push(`Thank You! 🌾`);
+            return lines.join('\n');
+        }
+
+        function validateBeforeSend() {
+            const data = collectBillData();
+            if (!data.customerName) {
+                showToast('Please enter Customer Name.', 'error');
+                document.getElementById('customer-name').focus();
+                return null;
+            }
+            if (!data.phone || data.phone.length < 10) {
+                showToast('Please enter a valid 10-digit mobile number.', 'error');
+                document.getElementById('customer-phone').focus();
+                return null;
+            }
+            if (data.items.length === 0) {
+                showToast('Please add at least one fertilizer item.', 'error');
+                return null;
+            }
+            return data;
+        }
+
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        window.sendViaWhatsApp = function() {
+            const data = validateBeforeSend();
+            if (!data) return;
+
+            saveBillToHistory(true);
+            const message = generateFormattedReceiptText();
+            const encoded = encodeURIComponent(message);
+            const waUrl = isMobileDevice()
+                ? `https://wa.me/91${data.phone}?text=${encoded}`
+                : `https://api.whatsapp.com/send?phone=91${data.phone}&text=${encoded}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast(isMobileDevice() ? 'Opening WhatsApp App...' : 'Opening WhatsApp Web / Desktop...', 'success');
+        };
+
+        window.sendViaSMS = function() {
+            const data = validateBeforeSend();
+            if (!data) return;
+
+            saveBillToHistory(true);
+            const cleanSmsText = generateFormattedReceiptText().replace(/\*/g, '');
+            const encoded = encodeURIComponent(cleanSmsText);
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const separator = isIOS ? '&' : '?';
+            const smsUrl = `sms:+91${data.phone}${separator}body=${encoded}`;
+
+            window.location.href = smsUrl;
+            showToast('Opening SMS messaging app...', 'success');
+        };
+
+        window.openSmartDispatchModal = function() {
+            const data = validateBeforeSend();
+            if (!data) return;
+            document.getElementById('smart-message-preview').textContent = generateFormattedReceiptText();
+            const modal = document.getElementById('smart-dispatch-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeSmartDispatchModal = function() {
+            const modal = document.getElementById('smart-dispatch-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.togglePreviewModal = function() {
+            document.getElementById('smart-message-preview').textContent = generateFormattedReceiptText();
+            const modal = document.getElementById('smart-dispatch-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.copyBillText = function() {
+            const text = generateFormattedReceiptText().replace(/\*/g, '');
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Bill copied to clipboard!', 'success');
+            } catch (err) {
+                showToast('Unable to copy text.', 'error');
+            }
+            document.body.removeChild(textArea);
+        };
+
+        window.printReceipt = function() {
+            saveBillToHistory(true);
+            window.print();
+        };
+
+        window.saveBillToHistory = async function(silent = false) {
+            const data = collectBillData();
+            if (!data.customerName && data.items.length === 0) {
+                if (!silent) showToast('Enter customer or item details before saving.', 'warning');
+                return;
+            }
+
+            data.savedAt = new Date().toLocaleString('en-IN');
+            data.updatedAt = Date.now();
+
+            const localHistory = readLocalBills();
+            const existingIdx = localHistory.findIndex(b => b.billNo === data.billNo);
+            if (existingIdx > -1) {
+                localHistory[existingIdx] = data;
+            } else {
+                localHistory.unshift(data);
+            }
+            writeLocalBills(localHistory);
+            billsCache = mergeAndSortBills(billsCache, localHistory);
+            updateHistoryCount();
+
+            if (db && currentUser) {
+                try {
+                    const safeDocId = data.billNo.replace(/[^a-zA-Z0-9_-]/g, '_');
+                    const billDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'fertilizer_bills', safeDocId);
+                    const cloudPayload = {
+                        shopName: data.shopName,
+                        shopTagline: data.shopTagline || '',
+                        shopLicense: data.shopLicense || '',
+                        billNo: data.billNo,
+                        customerName: data.customerName,
+                        villageName: data.villageName,
+                        phone: data.phone,
+                        date: data.date,
+                        grandTotal: data.grandTotal,
+                        savedAt: data.savedAt,
+                        updatedAt: data.updatedAt,
+                        itemsJson: JSON.stringify(data.items)
+                    };
+                    await setDoc(billDocRef, cloudPayload);
+                    if (!silent) showToast(`Bill ${data.billNo} synced to Mobile & Laptop!`, 'success');
+                    return;
+                } catch (err) {
+                    if (!silent) showToast(`Bill ${data.billNo} saved locally (offline).`, 'warning');
+                    return;
+                }
+            }
+
+            if (!silent) showToast(`Bill ${data.billNo} saved locally!`, 'success');
+        };
+
+        function updateHistoryCount() {
+            document.getElementById('history-count').textContent = billsCache.length;
+        }
+
+        window.toggleHistoryModal = function() {
+            const modal = document.getElementById('history-modal');
+            if (modal.classList.contains('hidden')) {
+                const searchInput = document.getElementById('history-search');
+                if (searchInput) searchInput.value = '';
+                renderHistoryList();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.renderHistoryList = function() {
+            const container = document.getElementById('history-list');
+            const query = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+
+            const filtered = billsCache.filter(bill => {
+                if (!query) return true;
+                return (
+                    (bill.customerName || '').toLowerCase().includes(query) ||
+                    (bill.villageName || '').toLowerCase().includes(query) ||
+                    (bill.phone || '').toLowerCase().includes(query) ||
+                    (bill.billNo || '').toLowerCase().includes(query)
+                );
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-500">${billsCache.length === 0 ? 'No saved bills yet. Generate and save a bill to sync across your devices.' : 'No matching bills found.'}</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((bill) => `
+                <div class="bg-white p-4 rounded-xl border border-wheat-300 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold bg-forest-100 text-forest-800 px-2 py-0.5 rounded">${escapeAttr(bill.billNo)}</span>
+                            <span class="font-bold text-forest-900">${escapeAttr(bill.customerName || 'Unnamed Farmer')}</span>
+                            <span class="text-xs text-gray-500">(${escapeAttr(bill.villageName || 'No Village')})</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Mobile: +91 ${escapeAttr(bill.phone || 'N/A')} • Date: ${escapeAttr(bill.date)} • Items: ${(bill.items || []).length}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 self-end sm:self-center">
+                        <span class="font-mono font-bold text-forest-900 text-base">₹${Number(bill.grandTotal || 0).toLocaleString('en-IN')}</span>
+                        <button type="button" onclick="loadBillFromHistory('${escapeAttr(bill.billNo)}')" class="bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold px-3.5 py-2.5 sm:py-2 rounded-lg transition">
+                            Load Bill
+                        </button>
+                        <button type="button" onclick="deleteHistoryItem('${escapeAttr(bill.billNo)}')" class="text-red-500 hover:text-red-700 text-xs font-semibold px-2.5 py-2.5 sm:py-2">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.loadBillFromHistory = function(billNo) {
+            const bill = billsCache.find(b => b.billNo === billNo);
+            if (!bill) return;
+
+            document.getElementById('shop-name').value = bill.shopName || 'Sri Vigneswara Sri Ram Fertilizers';
+            if (bill.shopTagline) document.getElementById('shop-tagline').value = bill.shopTagline;
+            if (bill.shopLicense) document.getElementById('shop-license').value = bill.shopLicense;
+            document.getElementById('bill-number').value = bill.billNo;
+            document.getElementById('customer-name').value = bill.customerName || '';
+            document.getElementById('village-name').value = bill.villageName || '';
+            document.getElementById('customer-phone').value = bill.phone || '';
+            document.getElementById('bill-date').value = bill.date || new Date().toISOString().split('T')[0];
+
+            const tbody = document.getElementById('bill-rows');
+            const mobileContainer = document.getElementById('mobile-bill-cards');
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            (bill.items || []).forEach(item => addRow(item));
+            while (tbody.children.length < INITIAL_ROWS) {
+                addRow();
+            }
+            calculateGrandTotal();
+            toggleHistoryModal();
+            showToast(`Loaded Bill ${bill.billNo}`, 'success');
+        };
+
+        window.deleteHistoryItem = async function(billNo) {
+            const updatedLocal = readLocalBills().filter(b => b.billNo !== billNo);
+            writeLocalBills(updatedLocal);
+            billsCache = billsCache.filter(b => b.billNo !== billNo);
+            updateHistoryCount();
+            renderHistoryList();
+
+            if (db && currentUser) {
+                try {
+                    const safeDocId = billNo.replace(/[^a-zA-Z0-9_-]/g, '_');
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'fertilizer_bills', safeDocId));
+                } catch (err) {}
+            }
+            showToast(`Deleted Bill ${billNo}`, 'warning');
+        };
+
+        window.resetForm = function() {
+            document.getElementById('customer-name').value = '';
+            document.getElementById('village-name').value = '';
+            document.getElementById('customer-phone').value = '';
+            initializeForm();
+            showToast('Started a fresh bill sheet.', 'success');
+        };
+
+        window.fillSampleData = function() {
+            document.getElementById('customer-name').value = 'Suresh Reddy';
+            document.getElementById('village-name').value = 'Narsingi';
+            document.getElementById('customer-phone').value = '9848012345';
+
+            const sampleItems = [
+                { name: 'A Star', items: 2, price: 650.00, qty: '1L', batch: 'AS-301', mfg: '2026-08', exp: '2028-08', total: 1300.00 },
+                { name: 'DAP (50kg Bag)', items: 2, price: 1350.00, qty: '50kg', batch: 'DP-441', mfg: '2026-09', exp: '2028-09', total: 2700.00 },
+                { name: 'Zinc Sulphate (10kg)', items: 1, price: 580.00, qty: '10kg', batch: 'ZN-118', mfg: '2026-07', exp: '2028-07', total: 580.00 }
+            ];
+
+            const tbody = document.getElementById('bill-rows');
+            const mobileContainer = document.getElementById('mobile-bill-cards');
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+            sampleItems.forEach(item => addRow(item));
+            while (tbody.children.length < INITIAL_ROWS) {
+                addRow();
+            }
+            calculateGrandTotal();
+            showToast('Demo farmer bill populated!', 'success');
+        };
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColors = {
+                success: 'bg-forest-800 border-harvest-gold text-white',
+                warning: 'bg-amber-700 border-amber-300 text-white',
+                error: 'bg-red-700 border-red-300 text-white'
+            };
+            toast.className = `${bgColors[type]} border-l-4 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 transform translate-x-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
