@@ -1207,15 +1207,22 @@
             } catch (e) {}
         }
 
-        function ensureRecaptchaVerifier() {
-            if (!auth) return null;
-            if (!window.recaptchaVerifier) {
-                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-                    size: 'invisible'
-                });
-            }
-            return window.recaptchaVerifier;
-        }
+        let recaptchaWidgetId = null;
+
+function ensureRecaptchaVerifier() {
+    if (!auth) return null;
+    if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            size: 'invisible'
+        });
+    }
+    if (recaptchaWidgetId === null) {
+        window.recaptchaVerifier.render().then((widgetId) => {
+            recaptchaWidgetId = widgetId;
+        }).catch(() => {});
+    }
+    return window.recaptchaVerifier;
+}
 
         window.sendLoginOtp = async function() {
             const phone = (document.getElementById('login-phone').value || '').trim();
