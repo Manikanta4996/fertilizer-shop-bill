@@ -48,7 +48,6 @@
         }
     </script>
     <style>
-        /* Subtle botanical background texture & refined agricultural elevation */
         body {
             background-color: #F6F1E3;
             background-image: radial-gradient(#DFD2B3 0.75px, transparent 0.75px);
@@ -130,7 +129,7 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
-    <!-- Top Navigation Bar (Matches Screenshot 2026-12-03 132111.png + Three-Lines Menu beside New Bill) -->
+    <!-- Top Navigation Bar -->
     <header class="bg-forest-800 text-wheat-50 shadow-lg border-b-4 border-harvest-gold no-print sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 cursor-pointer" onclick="navigateToView('home')">
@@ -240,7 +239,7 @@
         </div>
     </header>
 
-    <!-- HOME VIEW: Main Billing Area (Matches Screenshot 2026-12-03 132111.png with Enhanced Polish) -->
+    <!-- HOME VIEW: Main Billing Area -->
     <main id="view-home" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-28 md:pb-10">
         
         <div class="bg-wheat-50 rounded-2xl shadow-[0_14px_38px_rgba(19,42,19,0.09)] border border-wheat-300 overflow-hidden print-container relative">
@@ -250,7 +249,6 @@
 
             <!-- Shop Header & Customer Details -->
             <div class="p-5 sm:p-8 border-b border-wheat-300 bg-gradient-to-b from-forest-50/80 via-wheat-50 to-wheat-50 relative overflow-hidden">
-                <!-- Subtle Decorative Botanical Watermark -->
                 <svg class="hidden lg:block absolute right-64 -bottom-6 w-44 h-44 text-forest-700/[0.04] pointer-events-none select-none" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
                 </svg>
@@ -266,7 +264,6 @@
                             class="w-full font-serif text-xl sm:text-3xl font-extrabold text-forest-900 bg-transparent border-b border-transparent hover:border-wheat-300 focus:border-forest-700 focus:outline-none transition uppercase tracking-wide"
                             placeholder="Enter Your Shop Name">
 
-                        <!-- Emblem Image Positioned Directly Below Shop Title as in Screenshot -->
                         <div class="my-2 flex items-center gap-3">
                             <img alt="Sri Vigneswara Sri Ram Fertilizers"
                                 style="width: 46px; height: 46px; object-fit: contain;"
@@ -288,7 +285,6 @@
                         </div>
                     </div>
 
-                    <!-- FERTILIZER SHOP BILL / Bill No Card -->
                     <div class="flex flex-row md:flex-col items-center md:items-end justify-between bg-white/95 p-4 rounded-2xl border border-wheat-300 shadow-sm shrink-0">
                         <span class="text-xs font-bold uppercase tracking-widest text-forest-700">FERTILIZER SHOP BILL</span>
                         <div class="flex items-center gap-2 md:mt-2">
@@ -338,7 +334,6 @@
                 </div>
             </div>
 
-            <!-- Datalists for Fertilizer Main Categories & Sub-Names -->
             <datalist id="fertilizer-category-list"></datalist>
             <datalist id="fertilizer-subname-list"></datalist>
 
@@ -501,7 +496,7 @@
         </section>
     </main>
 
-    <!-- LOGIN VIEW: Centered Phone Number + OTP Page -->
+    <!-- LOGIN VIEW: Centered Real-Time Phone Number + Firebase SMS OTP Page -->
     <section id="view-login" class="hidden min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-10 no-print">
         <div class="w-full max-w-md bg-wheat-50 rounded-2xl shadow-[0_18px_45px_rgba(19,42,19,0.14)] border border-wheat-300 overflow-hidden">
             <div class="h-2.5 bg-gradient-to-r from-forest-800 via-forest-600 to-harvest-gold"></div>
@@ -513,7 +508,7 @@
                         </svg>
                     </div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">Customer Login</h2>
-                    <p class="text-xs sm:text-sm text-forest-700">Sign in using your registered mobile number &amp; OTP</p>
+                    <p class="text-xs sm:text-sm text-forest-700">Sign in using real-time SMS OTP on your mobile number</p>
                 </div>
 
                 <div class="space-y-4">
@@ -533,21 +528,23 @@
                         </div>
                     </div>
 
-                    <div id="otp-demo-hint" class="hidden bg-forest-100 border border-forest-300 rounded-xl p-3 text-xs text-forest-900 flex items-center justify-between">
-                        <span>Instant OTP Code: <strong id="otp-demo-code" class="font-mono text-sm tracking-widest text-forest-950"></strong></span>
-                        <button type="button" onclick="autoFillDemoOtp()" class="underline font-bold text-forest-800 hover:text-forest-950">Auto-Fill</button>
+                    <!-- Invisible Firebase reCAPTCHA Mount Point -->
+                    <div id="recaptcha-container"></div>
+
+                    <div id="otp-sent-status" class="hidden bg-forest-100 border border-forest-300 rounded-xl p-3 text-xs text-forest-900">
+                        <span id="otp-sent-status-text" class="font-semibold"></span>
                     </div>
 
                     <div>
                         <label for="login-otp" class="block text-xs font-bold uppercase tracking-wider text-forest-800 mb-1.5">
-                            Enter 6-Digit OTP <span class="text-red-600">*</span>
+                            Enter 6-Digit SMS OTP <span class="text-red-600">*</span>
                         </label>
                         <input type="text" id="login-otp" inputmode="numeric" maxlength="6" placeholder="••••••"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                             class="w-full px-4 py-3 bg-white border border-wheat-300 rounded-xl text-center font-mono text-xl tracking-[0.45em] font-bold text-forest-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-forest-600">
                     </div>
 
-                    <button type="button" onclick="verifyLoginOtp()"
+                    <button type="button" id="verify-otp-btn" onclick="verifyLoginOtp()"
                         class="w-full bg-forest-800 hover:bg-forest-900 active:scale-95 text-white font-bold py-3.5 rounded-xl shadow-md transition">
                         Verify &amp; Login
                     </button>
@@ -665,7 +662,7 @@
         </div>
     </section>
 
-    <!-- PURCHASE PRODUCTS VIEW: Registered Customers & Chronological Stacked Purchases -->
+    <!-- PURCHASE PRODUCTS VIEW -->
     <section id="view-purchases" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-24 no-print">
         <div class="bg-wheat-50 rounded-2xl shadow-xl border border-wheat-300 overflow-hidden">
             <div class="h-2.5 bg-gradient-to-r from-forest-800 via-forest-600 to-harvest-gold"></div>
@@ -703,7 +700,7 @@
         </div>
     </section>
 
-    <!-- Edit Customer Details Modal (Accessible from Purchase Products) -->
+    <!-- Edit Customer Details Modal -->
     <div id="edit-customer-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4 no-print">
         <div class="bg-wheat-50 rounded-2xl max-w-md w-full border border-wheat-300 shadow-2xl overflow-hidden">
             <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
@@ -767,7 +764,7 @@
         </div>
     </div>
 
-    <!-- Smart Dispatch Modal (WhatsApp + SMS Fallback) -->
+    <!-- Smart Dispatch Modal -->
     <div id="smart-dispatch-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4 no-print">
         <div class="bg-wheat-50 rounded-2xl max-w-lg w-full border border-wheat-300 shadow-2xl overflow-hidden">
             <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
@@ -927,8 +924,26 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getAuth,
+            RecaptchaVerifier,
+            signInWithPhoneNumber,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // STEP 2 CONFIG: PASTE YOUR COPIED firebaseConfig FROM PROJECT SETTINGS HERE
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyD880gcAK77-teInfdQX_9ldRTRiMRkIIw",
+    authDomain: "otp-mani.firebaseapp.com",
+    projectId: "otp-mani",
+    storageBucket: "otp-mani.firebasestorage.app",
+    messagingSenderId: "449545504090",
+    appId: "1:449545504090:web:f3cd7715e6be7249799f63",
+    measurementId: "G-NBSBN6Y9RC"
+        };
 
         // --- Constants & Storage Keys ---
         const INITIAL_ROWS = 7;
@@ -955,6 +970,7 @@
             { id: 'cat-14', mainName: 'Crop Protection', subName: 'A Star (Anu Product) 1L', qty: '1L', price: 650.00 }
         ];
 
+        let firebaseApp = null;
         let db = null;
         let auth = null;
         let currentUser = null;
@@ -962,13 +978,12 @@
         let billsCache = [];
         let catalogCache = [];
         let customersCache = [];
-        let generatedOtpCode = '';
-        let generatedOtpPhone = '';
+        let otpConfirmationResult = null;
+        let otpSentPhone = '';
         let currentView = 'home';
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'svsr-fertilizers-app';
+        const appId = 'svsr-fertilizers-app';
 
-        // --- Helper Functions ---
         function escapeAttr(val) {
             if (val === undefined || val === null) return '';
             return String(val)
@@ -985,11 +1000,7 @@
             if (text) text.textContent = label;
             if (dot) {
                 dot.classList.remove('bg-amber-400', 'bg-emerald-400', 'bg-sky-400', 'animate-pulse');
-                if (mode === 'cloud') {
-                    dot.classList.add('bg-emerald-400');
-                } else {
-                    dot.classList.add('bg-emerald-400');
-                }
+                dot.classList.add('bg-emerald-400');
             }
             if (subtitle) {
                 subtitle.textContent = mode === 'cloud'
@@ -1078,7 +1089,6 @@
                 if (!Array.isArray(customer.purchases)) customer.purchases = [];
             }
 
-            // Keep prior purchases in chronological order and append newly bought items below them
             customer.purchases = customer.purchases.filter(p => p.billNo !== bill.billNo);
 
             items.forEach((item, idx) => {
@@ -1181,7 +1191,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        // --- Login with Phone Number & OTP ---
+        // --- Real-Time Firebase SMS OTP Login ---
         function updateLoggedInUI() {
             const banner = document.getElementById('logged-in-banner');
             const label = document.getElementById('logged-in-user-label');
@@ -1197,71 +1207,119 @@
             } catch (e) {}
         }
 
-        window.sendLoginOtp = function() {
+        function ensureRecaptchaVerifier() {
+            if (!auth) return null;
+            if (!window.recaptchaVerifier) {
+                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+                    size: 'invisible'
+                });
+            }
+            return window.recaptchaVerifier;
+        }
+
+        window.sendLoginOtp = async function() {
             const phone = (document.getElementById('login-phone').value || '').trim();
-            if (phone.length < 10) {
+            if (phone.length !== 10) {
                 showToast('Please enter a valid 10-digit phone number.', 'error');
                 document.getElementById('login-phone').focus();
                 return;
             }
-            generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
-            generatedOtpPhone = phone;
+            if (!auth || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+                showToast('Paste your Firebase apiKey & appId into firebaseConfig first.', 'error');
+                return;
+            }
 
-            document.getElementById('otp-demo-code').textContent = generatedOtpCode;
-            document.getElementById('otp-demo-hint').classList.remove('hidden');
-            document.getElementById('send-otp-btn').textContent = 'Resend OTP';
-            document.getElementById('login-otp').focus();
-            showToast(`OTP ${generatedOtpCode} sent to +91 ${phone}`, 'success');
-        };
+            const sendBtn = document.getElementById('send-otp-btn');
+            const statusBox = document.getElementById('otp-sent-status');
+            const statusText = document.getElementById('otp-sent-status-text');
 
-        window.autoFillDemoOtp = function() {
-            if (generatedOtpCode) {
-                document.getElementById('login-otp').value = generatedOtpCode;
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+
+            try {
+                const appVerifier = ensureRecaptchaVerifier();
+                const fullPhone = `+91${phone}`;
+                otpConfirmationResult = await signInWithPhoneNumber(auth, fullPhone, appVerifier);
+                otpSentPhone = phone;
+
+                statusText.textContent = `✓ Real-time SMS OTP sent to +91 ${phone}. Enter the 6-digit code received on your phone.`;
+                statusBox.classList.remove('hidden');
+                sendBtn.textContent = 'Resend OTP';
+                document.getElementById('login-otp').focus();
+                showToast(`SMS OTP sent to +91 ${phone}`, 'success');
+            } catch (err) {
+                if (window.recaptchaVerifier) {
+                    try { window.recaptchaVerifier.clear(); } catch (e) {}
+                    window.recaptchaVerifier = null;
+                }
+                sendBtn.textContent = 'Send OTP';
+                showToast(err && err.message ? err.message : 'Failed to send SMS OTP.', 'error');
+            } finally {
+                sendBtn.disabled = false;
             }
         };
 
-        window.verifyLoginOtp = function() {
+        window.verifyLoginOtp = async function() {
             const phone = (document.getElementById('login-phone').value || '').trim();
             const enteredOtp = (document.getElementById('login-otp').value || '').trim();
 
-            if (phone.length < 10) {
+            if (phone.length !== 10) {
                 showToast('Enter your 10-digit phone number.', 'error');
                 return;
             }
-            if (!generatedOtpCode || phone !== generatedOtpPhone) {
+            if (!otpConfirmationResult || phone !== otpSentPhone) {
                 showToast('Click "Send OTP" first for this phone number.', 'warning');
                 return;
             }
-            if (enteredOtp !== generatedOtpCode) {
-                showToast('Invalid OTP. Please check and try again.', 'error');
+            if (enteredOtp.length !== 6) {
+                showToast('Enter the 6-digit OTP received via SMS.', 'error');
                 return;
             }
 
-            const existingCustomer = customersCache.find(c => c.phone === phone);
-            const customerName = existingCustomer ? existingCustomer.customerName : '';
+            const verifyBtn = document.getElementById('verify-otp-btn');
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying...';
 
-            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-                phone,
-                customerName: customerName || ('Farmer ' + phone),
-                customerId: existingCustomer ? existingCustomer.id : ''
-            }));
-            updateLoggedInUI();
+            try {
+                const credential = await otpConfirmationResult.confirm(enteredOtp);
+                currentUser = credential.user;
 
-            document.getElementById('customer-phone').value = phone;
-            if (customerName) {
-                document.getElementById('customer-name').value = customerName;
+                const existingCustomer = customersCache.find(c => c.phone === phone);
+                const customerName = existingCustomer ? existingCustomer.customerName : '';
+
+                localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+                    phone,
+                    uid: currentUser.uid,
+                    customerName: customerName || ('Farmer ' + phone),
+                    customerId: existingCustomer ? existingCustomer.id : ''
+                }));
+                updateLoggedInUI();
+
+                document.getElementById('customer-phone').value = phone;
+                if (customerName) {
+                    document.getElementById('customer-name').value = customerName;
+                }
+
+                otpConfirmationResult = null;
+                document.getElementById('login-otp').value = '';
+                document.getElementById('otp-sent-status').classList.add('hidden');
+
+                showToast(customerName ? `Welcome back, ${customerName}!` : `Verified & logged in with +91 ${phone}`, 'success');
+                navigateToView('home');
+            } catch (err) {
+                showToast(err && err.message ? err.message : 'Invalid or expired OTP. Please try again.', 'error');
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify & Login';
             }
-
-            generatedOtpCode = '';
-            document.getElementById('login-otp').value = '';
-            document.getElementById('otp-demo-hint').classList.add('hidden');
-
-            showToast(customerName ? `Welcome back, ${customerName}!` : `Logged in with +91 ${phone}`, 'success');
-            navigateToView('home');
         };
 
-        window.logoutCustomer = function() {
+        window.logoutCustomer = async function() {
             localStorage.removeItem(SESSION_STORAGE_KEY);
+            if (auth) {
+                try { await signOut(auth); } catch (e) {}
+            }
+            currentUser = null;
             updateLoggedInUI();
             closeNavDropdown();
             showToast('Logged out successfully.', 'warning');
@@ -1676,38 +1734,25 @@
             }
         }
 
-        async function initCloudSync() {
+        async function initFirebaseServices() {
             billsCache = readLocalBills();
             updateHistoryCount();
 
-            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                setSyncBadge('local', 'Local Mode');
+            if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+                setSyncBadge('local', 'Set Firebase Keys');
                 return;
             }
 
             try {
-                const firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
+                firebaseApp = initializeApp(firebaseConfig);
+                auth = getAuth(firebaseApp);
+                db = getFirestore(firebaseApp);
 
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) {
-                    setSyncBadge('local', 'Local Mode');
-                    return;
+                if (auth.currentUser) {
+                    currentUser = auth.currentUser;
                 }
 
                 const billsCol = collection(db, 'artifacts', appId, 'public', 'data', 'fertilizer_bills');
-
                 onSnapshot(billsCol, (snapshot) => {
                     const cloudList = [];
                     snapshot.forEach((docSnap) => {
@@ -1732,10 +1777,10 @@
                     }
 
                     isCloudReady = true;
-                    setSyncBadge('cloud', 'Cloud Synced');
+                    setSyncBadge('cloud', 'Cloud & OTP Ready');
                 }, () => {
                     isCloudReady = false;
-                    setSyncBadge('local', 'Local Mode');
+                    setSyncBadge('local', 'OTP Ready');
                 });
 
                 const catalogCol = collection(db, 'artifacts', appId, 'public', 'data', 'fertilizer_catalog');
@@ -1776,6 +1821,8 @@
                         }
                     }
                 }, () => {});
+
+                setSyncBadge('cloud', 'Firebase OTP Ready');
             } catch (err) {
                 isCloudReady = false;
                 setSyncBadge('local', 'Local Mode');
@@ -1791,7 +1838,7 @@
             refreshCatalogDatalists();
             updateGoogleSheetIndicator();
             initializeForm();
-            initCloudSync();
+            initFirebaseServices();
         });
 
         function initializeForm() {
@@ -1818,7 +1865,6 @@
             const rowIndex = tbody.children.length + 1;
             const initialTotal = data.total ? Number(data.total).toFixed(2) : '0.00';
 
-            // Desktop Table Row
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-forest-50/70 transition group';
             tr.innerHTML = `
@@ -1868,7 +1914,6 @@
             `;
             tbody.appendChild(tr);
 
-            // Mobile Stacked Item Card
             const card = document.createElement('div');
             card.className = 'mobile-item-card bg-white rounded-2xl border border-wheat-300 shadow-sm p-3.5 space-y-3';
             card.innerHTML = `
@@ -2796,7 +2841,6 @@
             }
         };
 
-        // --- Non-Blocking Toast Notifications ---
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
